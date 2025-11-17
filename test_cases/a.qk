@@ -1,0 +1,3 @@
+// Other potential errors (commented out to show one error at a time):
+// - Invalid operator: Node - OtherNode
+// - Connection to child: ValidNode > ValidNode.ChildNode

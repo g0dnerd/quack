@@ -1,0 +1,8 @@
+#nodes
+Node_A [
+  Node_B
+]
+Node_C
+
+#connections
+Node_A > Node_A.Node_B

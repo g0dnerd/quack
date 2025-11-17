@@ -1,0 +1,59 @@
+// Valid Quack diagram example
+#nodes
+
+// Simple node
+Frontend
+
+// Node with configuration
+Backend (
+  [color]: blue
+  [shape]: rectangle
+)
+
+// Node with children
+ApiGateway [
+  AuthService (
+    [color]: green
+  )
+  DataService
+]
+
+// Node with body elements
+Database {
+  [prop] connectionString
+  [func] connect()
+  [func] disconnect()
+}
+
+// Node with all components
+CacheLayer (
+  [color]: red
+  [shape]: hexagon
+) [
+  RedisNode
+  MemcachedNode
+] {
+  [p] ttl
+  [f] invalidate()
+}
+
+#connections
+
+// Simple directed connection
+Frontend > ApiGateway
+
+// Connection with configuration
+Backend > Database (
+  [kind]: dependency
+  [text]: "stores data"
+  [color]: blue
+)
+
+// Bidirectional connection
+Frontend <> Backend (
+  [kind]: communication
+)
+
+// Multiple connections
+ApiGateway > Backend
+ApiGateway > CacheLayer

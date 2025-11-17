@@ -1,0 +1,14 @@
+// Invalid Quack diagram - demonstrates parser errors
+// This file will fail with: "Connection references undefined node"
+#nodes
+
+ValidNode [
+  ChildNode
+]
+
+AnotherNode
+
+#connections
+
+// ERROR: Connection to undefined node
+ValidNode > UndefinedNode
