@@ -148,7 +148,7 @@ impl Lexer {
                     column: start_column,
                     span: miette::SourceSpan::new(start_offset.into(), length),
                     source_code: self.named_source(),
-                })
+                });
             }
         };
 
@@ -220,7 +220,10 @@ impl Lexer {
                     return Err(LexerError::UnterminatedString {
                         line: start_span.line,
                         column: start_span.column,
-                        span: miette::SourceSpan::new(start_offset.into(), self.byte_offset - start_offset),
+                        span: miette::SourceSpan::new(
+                            start_offset.into(),
+                            self.byte_offset - start_offset,
+                        ),
                         source_code: self.named_source(),
                     });
                 }
@@ -501,7 +504,10 @@ mod tests {
         let result = lexer.tokenize();
         assert!(result.is_err());
         let err = result.unwrap_err();
-        assert!(matches!(err, LexerError::UnexpectedCharacter { character: '-', .. }));
+        assert!(matches!(
+            err,
+            LexerError::UnexpectedCharacter { character: '-', .. }
+        ));
     }
 
     #[test]
@@ -509,7 +515,10 @@ mod tests {
         let mut lexer = Lexer::new("test.qk".to_string(), r#""unterminated"#.to_string());
         let result = lexer.tokenize();
         assert!(result.is_err());
-        assert!(matches!(result.unwrap_err(), LexerError::UnterminatedString { .. }));
+        assert!(matches!(
+            result.unwrap_err(),
+            LexerError::UnterminatedString { .. }
+        ));
     }
 
     #[test]
@@ -518,7 +527,9 @@ mod tests {
         let result = lexer.tokenize();
         assert!(result.is_err());
         let err = result.unwrap_err();
-        assert!(matches!(err, LexerError::UnknownSection { ref section, .. } if section == "invalid"));
+        assert!(
+            matches!(err, LexerError::UnknownSection { ref section, .. } if section == "invalid")
+        );
     }
 
     #[test]

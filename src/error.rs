@@ -198,7 +198,9 @@ pub enum ParserError {
     #[error("Expected value (string, number, or identifier)")]
     #[diagnostic(
         code(quack::parser::expected_value),
-        help("Configuration values can be strings (\"text\"), numbers (42), or identifiers (blue)")
+        help(
+            "Configuration values can be strings (\"text\"), numbers (42), or identifiers (blue)"
+        )
     )]
     ExpectedValue {
         #[label("expected value here")]
